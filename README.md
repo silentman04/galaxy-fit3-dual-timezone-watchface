@@ -43,3 +43,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate_watchface
 
 ## Credits
 - **[FitFace Studio](https://github.com/satvikgosai/fitface-studio)** by **[Satvik Gosai (`@satvikgosai`)](https://github.com/satvikgosai)** — for reverse-engineering the Galaxy Fit3 watch face format and making custom watch face editing & Bluetooth installation possible.
+- Dial geometry, generator script, and documentation created with assistance from **Google Antigravity**.
