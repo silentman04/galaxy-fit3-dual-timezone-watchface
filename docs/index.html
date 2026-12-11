@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galaxy Fit3 Dual-Timezone Watch Face (UK ↔ India)</title>
+  <meta name="description" content="A 256x402 rounded-rectangle dual-timezone analog dial pack for the Samsung Galaxy Fit3 (SM-R390), built for any Android phone via FitFace Studio." />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f2ede4;
+      --border: #e4ddd1;
+      --text: #1f1d1a;
+      --muted: #666057;
+      --accent: #c0603e;
+      --accent-hover: #a85031;
+      --accent-fg: #ffffff;
+      --pill-bg: #efe9de;
+      --pill-text: #4c463e;
+      --shadow: 0 10px 30px rgba(31, 29, 26, 0.06);
+    }
+
+    body.dark {
+      --bg: #080808;
+      --surface: #121212;
+      --surface-alt: #1a1a1a;
+      --border: #292929;
+      --text: #f3f1ed;
+      --muted: #a19b92;
+      --accent: #4aeb87;
+      --accent-hover: #35d471;
+      --accent-fg: #08120c;
+      --pill-bg: #1e1e1e;
+      --pill-text: #d0ccc4;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .theme-btn {
+      background: var(--pill-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-btn:hover { opacity: 0.9; }
+
+    /* Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 64px 0 48px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .pill {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 auto 18px;
+      max-width: 780px;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .sub-links {
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Sections */
+    section {
+      padding-top: 56px;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: 26px;
+      letter-spacing: -0.015em;
+      margin: 0 0 6px;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .demo-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .watch-bezel {
+      width: 214px;
+      height: 330px;
+      border-radius: 32px;
+      background: #141414;
+      border: 3px solid #303030;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+    .watch-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      background: #000000;
+      overflow: hidden;
+    }
+    .demo-controls {
+      flex: 1;
+      min-width: 240px;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .readout-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .readout-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      padding: 3px 0;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; }
+    .seg-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      flex: 1;
+      min-width: 62px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .wrist-photo {
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .asset-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .asset-card img {
+      width: 100%;
+      max-width: 170px;
+      margin: 0 auto;
+      border-radius: 14px;
+      background: #000;
+      border: 1px solid #2b2b2b;
+      display: block;
+    }
+    .asset-title { font-weight: 700; font-size: 15px; }
+    .asset-sub { font-size: 12px; color: var(--muted); }
+    .dl-btn {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dl-btn:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+      text-decoration: none;
+    }
+
+    /* Steps & Code */
+    .steps-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+    }
+    pre {
+      margin: 14px 0 0;
+      background: #141414;
+      color: #e8e6e1;
+      padding: 16px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid #2a2a2a;
+    }
+
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .two-col { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      nav a.hide-sm { display: none; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Fit3 Dual Time</span>
+      </div>
+      <nav>
+        <a href="#demo" class="hide-sm">Interactive Demo</a>
+        <a href="#gallery" class="hide-sm">PNG Pack</a>
+        <a href="#setup" class="hide-sm">Setup</a>
+        <a href="#generator" class="hide-sm">Generator</a>
+        <button id="theme-toggle" class="theme-btn" type="button">OLED Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pills">
+        <span class="pill">256×402 OLED Dial</span>
+        <span class="pill">Works on Pixel &amp; Non-Samsung Android</span>
+        <span class="pill">FitFace Studio Compatible</span>
+      </div>
+      <h1>Two time zones on your Galaxy Fit3, no Samsung phone required.</h1>
+      <p>
+        Samsung locks the Fit3’s native World Clock to Samsung Galaxy phones. This project solves UK ↔ India dual-timezone tracking purely through dial geometry—giving you both hours and the +30m offset in one glance.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#gallery">Download PNG Pack</a>
+        <a class="btn btn-secondary" href="https://github.com/silentman04/galaxy-fit3-dual-timezone-watchface" target="_blank" rel="noopener">View Source on GitHub</a>
+      </div>
+      <div class="sub-links">
+        <a href="#demo">Interactive Demo</a> ·
+        <a href="#setup">FitFace Studio Setup</a> ·
+        <a href="#generator">PowerShell Generator</a>
+      </div>
+    </section>
+
+    <!-- Interactive Demo + Real Wrist Photo -->
+    <section id="demo">
+      <div class="section-head">
+        <h2>Interactive Preview &amp; Real Wrist Photo</h2>
+        <p>Test how the rounded-rectangle dial tracks UK local time alongside India (+5:30 GMT / +4:30 BST) in real time.</p>
+      </div>
+      <div class="two-col">
+        <div class="card demo-wrap">
+          <div class="watch-bezel">
+            <div class="watch-screen">
+              <svg id="dial" viewBox="0 0 256 402" width="100%" height="100%">
+                <rect width="256" height="402" fill="#000000" />
+                <path id="outer-border" fill="none" stroke-width="1.5" stroke-opacity="0.38" />
+                <path id="inner-divider" fill="none" stroke="#828282" stroke-opacity="0.65" stroke-width="1.4" />
+                <g id="svg-ticks"></g>
+                <g id="svg-uk-hours"></g>
+                <g id="svg-ist-mins"></g>
+                <g id="svg-ist-hours"></g>
+                <text x="20" y="16" fill="#c8c8c8" font-size="12" font-weight="700" font-family="Arial, sans-serif">UK LOCAL</text>
+                <text id="svg-badge" x="236" y="384" text-anchor="end" font-size="12" font-weight="700" font-family="Arial, sans-serif">IST +5:30</text>
+                <text x="20" y="384" id="svg-date" font-size="17" font-weight="700" font-family="Arial, sans-serif">Mon 30</text>
+                <line id="hand-hour" x1="128" y1="196" x2="128" y2="126" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+                <line id="hand-min" x1="128" y1="196" x2="128" y2="90" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" />
+                <line id="hand-sec" x1="128" y1="214" x2="128" y2="84" stroke="#ef4444" stroke-width="2" stroke-linecap="round" />
+                <circle cx="128" cy="196" r="5" fill="#ef4444" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <div class="readout-box">
+              <div class="readout-row">
+                <span>UK Local (Inner White)</span>
+                <span id="read-uk" class="mono">14:20</span>
+              </div>
+              <div class="readout-row">
+                <span>India IST (Outer + Inner Min)</span>
+                <span id="read-ist" class="mono">19:50</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600;">Season</div>
+              <div class="seg-group">
+                <button class="seg-btn active" data-offset="5.5" type="button">GMT (+5:30)</button>
+                <button class="seg-btn" data-offset="4.5" type="button">BST (+4:30)</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600;">Terminal Color</div>
+              <div class="seg-group">
+                <button class="seg-btn active" data-color="green" type="button">Green</button>
+                <button class="seg-btn" data-color="amber" type="button">Amber</button>
+                <button class="seg-btn" data-color="red" type="button">Red</button>
+                <button class="seg-btn" data-color="blue" type="button">Blue</button>
+              </div>
+            </div>
+
+            <label>
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600;">
+                <span>Scrub UK Time</span>
+                <span id="scrub-label" class="mono">14:20</span>
+              </div>
+              <input id="time-scrub" type="range" min="0" max="1439" value="860" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <img class="wrist-photo" src="assets/preview.jpg" alt="Galaxy Fit3 running the green +5:30 dual-timezone watch face" />
+          <div style="font-size:14px; color:var(--muted);">
+            <strong style="color:var(--text);">On-device photo:</strong> Samsung Galaxy Fit3 paired with a Google Pixel 9a via FitFace Studio, showing bold terminal green typography on pure OLED black.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PNG Gallery -->
+    <section id="gallery">
+      <div class="section-head" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px;">
+        <div>
+          <h2>Ready-to-Use 256×402 PNG Pack</h2>
+          <p>High-contrast bold terminal variants for both winter (GMT +5:30) and summer (BST +4:30).</p>
+        </div>
+        <div class="seg-group" style="width:240px;">
+          <button class="seg-btn active" data-pack="gmt" type="button">GMT (+5:30)</button>
+          <button class="seg-btn" data-pack="bst" type="button">BST (+4:30)</button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <!-- How to Read & Setup -->
+    <section id="setup">
+      <div class="section-head">
+        <h2>How to Read &amp; Install</h2>
+        <p>Works on any Android phone using Satvik Gosai’s open-source FitFace Studio.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin-top:0;">Reading Both Time Zones</h3>
+          <ol class="steps-list">
+            <li><strong>UK Local Time:</strong> Read the <strong>inner white numbers (1–12)</strong> and the 60-tick perimeter using the normal hour and minute hands.</li>
+            <li><strong>India Hour:</strong> Follow the <strong>hour hand</strong> out to the <strong>outer colored numbers (1–12)</strong>, shifted by +5.5h (GMT) or +4.5h (BST).</li>
+            <li><strong>India Minutes (+30m):</strong> Follow the <strong>minute hand</strong> over the <strong>innermost colored numbers (00–55)</strong>—no custom minute hand sprite needed.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Installing with FitFace Studio</h3>
+          <ol class="steps-list">
+            <li>Install <a href="https://github.com/satvikgosai/fitface-studio/releases" target="_blank" rel="noopener">FitFace Studio</a> on your Android phone and connect your Galaxy Fit3 over Bluetooth.</li>
+            <li>Open a <strong>centered analog</strong> stock watch face as your base.</li>
+            <li>Go to <strong>Background</strong> → replace with your chosen PNG (<code>Fit: Contain</code>, <code>X: 0</code>, <code>Y: 0</code>).</li>
+            <li>Position your date widget at the bottom-left to sit symmetrically opposite <code>IST +5:30</code>.</li>
+            <li>Run <strong>Validate</strong> and <strong>Install</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Generator Script -->
+    <section id="generator">
+      <div class="section-head">
+        <h2>Generate Custom Offsets or Colors</h2>
+        <p>Want a different timezone offset or label? Run the parameterized Windows PowerShell script included in <code>scripts/</code>.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:14px; color:var(--muted);">
+          Uses Windows <code>System.Drawing</code> to render exact superellipse coordinates for any fractional or whole-hour offset.
+        </div>
+        <pre>powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\generate_watchface.ps1 `
+  -OffsetHours 5.5 `
+  -LocalLabel "UK LOCAL" `
+  -RemoteLabel "IST +5:30" `
+  -Color green `
+  -OutPath .\custom.png</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      MIT License · <a href="https://github.com/silentman04/galaxy-fit3-dual-timezone-watchface" target="_blank" rel="noopener">silentman04/galaxy-fit3-dual-timezone-watchface</a>
+    </div>
+    <div>
+      Credits: <a href="https://github.com/satvikgosai/fitface-studio" target="_blank" rel="noopener">FitFace Studio</a> by @satvikgosai · Assisted by Google Antigravity
+    </div>
+  </footer>
+
+  <script>
+    const palette = {
+      green: "#4aeb87",
+      amber: "#ffaa14",
+      red:   "#ff6969",
+      blue:  "#38c3ff"
+    };
+
+    // Theme toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "Warm Light" : "OLED Dark";
+    });
+
+    // Superellipse SVG helpers matching generate_watchface.ps1
+    const svgNS = "http://www.w3.org/2000/svg";
+    const cx = 128, cy = 196, p = 3.2;
+
+    function sePoint(a, b, deg) {
+      const rad = deg * Math.PI / 180;
+      const dx = Math.sin(rad);
+      const dy = -Math.cos(rad);
+      const r = Math.pow(Math.pow(Math.abs(dx) / a, p) + Math.pow(Math.abs(dy) / b, p), -1 / p);
+      return { x: cx + r * dx, y: cy + r * dy, dx, dy };
+    }
+
+    function sePath(a, b) {
+      let d = "";
+      for (let deg = 0; deg < 360; deg += 3) {
+        const pt = sePoint(a, b, deg);
+        d += (deg === 0 ? "M" : "L") + pt.x.toFixed(2) + " " + pt.y.toFixed(2) + " ";
+      }
+      return d + "Z";
+    }
+
+    document.getElementById("outer-border").setAttribute("d", sePath(123, 171));
+    document.getElementById("inner-divider").setAttribute("d", sePath(93, 132));
+
+    // Static ticks & UK hours
+    const ticksG = document.getElementById("svg-ticks");
+    for (let i = 0; i < 60; i++) {
+      const isMajor = i % 5 === 0;
+      const pt = sePoint(92, 131, i * 6);
+      const len = isMajor ? 9.5 : 4.5;
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", pt.x);
+      line.setAttribute("y1", pt.y);
+      line.setAttribute("x2", pt.x - len * pt.dx);
+      line.setAttribute("y2", pt.y - len * pt.dy);
+      line.setAttribute("stroke", isMajor ? "#f0f0f0" : "#878787");
+      line.setAttribute("stroke-width", isMajor ? "2.2" : "1.2");
+      ticksG.appendChild(line);
+    }
+
+    const ukG = document.getElementById("svg-uk-hours");
+    for (let hr = 1; hr <= 12; hr++) {
+      const pt = sePoint(70, 101, (hr % 12) * 30);
+      const txt = document.createElementNS(svgNS, "text");
+      txt.setAttribute("x", pt.x);
+      txt.setAttribute("y", pt.y);
+      txt.setAttribute("fill", "#ffffff");
+      txt.setAttribute("font-size", "18");
+      txt.setAttribute("font-weight", "700");
+      txt.setAttribute("font-family", "Arial, sans-serif");
+      txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("dominant-baseline", "central");
+      txt.textContent = hr;
+      ukG.appendChild(txt);
+    }
+
+    let state = { offset: 5.5, color: "green", mins: 860, pack: "gmt" };
+
+    function renderDemo() {
+      const hex = palette[state.color];
+      document.getElementById("outer-border").setAttribute("stroke", hex);
+      document.getElementById("svg-badge").setAttribute("fill", hex);
+      document.getElementById("svg-badge").textContent = state.offset === 5.5 ? "IST +5:30" : "IST +4:30";
+      document.getElementById("svg-date").setAttribute("fill", hex);
+
+      const istHoursG = document.getElementById("svg-ist-hours");
+      const istMinsG = document.getElementById("svg-ist-mins");
+      istHoursG.innerHTML = "";
+      istMinsG.innerHTML = "";
+
+      for (let hr = 1; hr <= 12; hr++) {
+        const pt = sePoint(108, 152, (hr - state.offset) * 30);
+        const txt = document.createElementNS(svgNS, "text");
+        txt.setAttribute("x", pt.x);
+        txt.setAttribute("y", pt.y);
+        txt.setAttribute("fill", hex);
+        txt.setAttribute("font-size", "19");
+        txt.setAttribute("font-weight", "700");
+        txt.setAttribute("font-family", "Arial, sans-serif");
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("dominant-baseline", "central");
+        txt.textContent = hr;
+        istHoursG.appendChild(txt);
+      }
+
+      for (let pos = 0; pos < 12; pos++) {
+        const pt = sePoint(44, 66, pos * 30);
+        const m = ((pos * 5) + 30) % 60;
+        const txt = document.createElementNS(svgNS, "text");
+        txt.setAttribute("x", pt.x);
+        txt.setAttribute("y", pt.y);
+        txt.setAttribute("fill", hex);
+        txt.setAttribute("font-size", "13");
+        txt.setAttribute("font-weight", "700");
+        txt.setAttribute("font-family", "Arial, sans-serif");
+        txt.setAttribute("text-anchor", "middle");
+        txt.setAttribute("dominant-baseline", "central");
+        txt.textContent = String(m).padStart(2, "0");
+        istMinsG.appendChild(txt);
+      }
+
+      const ukH = Math.floor(state.mins / 60);
+      const ukM = state.mins % 60;
+      const istTotal = (state.mins + state.offset * 60) % 1440;
+      const istH = Math.floor(istTotal / 60);
+      const istM = istTotal % 60;
+
+      const fmt = (h, m) => `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      document.getElementById("read-uk").textContent = fmt(ukH, ukM);
+      document.getElementById("read-ist").textContent = fmt(istH, istM);
+      document.getElementById("scrub-label").textContent = fmt(ukH, ukM);
+
+      const hDeg = ((ukH % 12) + ukM / 60) * 30;
+      const mDeg = ukM * 6;
+      document.getElementById("hand-hour").setAttribute("transform", `rotate(${hDeg} 128 196)`);
+      document.getElementById("hand-min").setAttribute("transform", `rotate(${mDeg} 128 196)`);
+      document.getElementById("hand-sec").setAttribute("transform", `rotate(${(ukM * 18) % 360} 128 196)`);
+    }
+
+    document.querySelectorAll("[data-offset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-offset]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.offset = parseFloat(btn.dataset.offset);
+        renderDemo();
+      });
+    });
+
+    document.querySelectorAll("[data-color]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-color]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.color = btn.dataset.color;
+        renderDemo();
+      });
+    });
+
+    document.getElementById("time-scrub").addEventListener("input", e => {
+      state.mins = parseInt(e.target.value, 10);
+      renderDemo();
+    });
+
+    // Gallery rendering
+    const colorsMeta = [
+      { id: "green", name: "Terminal Green" },
+      { id: "amber", name: "Phosphor Amber" },
+      { id: "red",   name: "Night Red" },
+      { id: "blue",  name: "Cyan Blue" }
+    ];
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      const folder = state.pack === "gmt" ? "gmt-plus530" : "bst-plus430";
+      const tag = state.pack === "gmt" ? "gmt530" : "bst430";
+      const label = state.pack === "gmt" ? "GMT (+5:30)" : "BST (+4:30)";
+
+      grid.innerHTML = colorsMeta.map(c => {
+        const file = `fit3_${c.id}_${tag}_v3_bold.png`;
+        const src = `assets/${folder}/${file}`;
+        return `
+          <div class="asset-card">
+            <img src="${src}" alt="${c.name} ${label}" loading="lazy" />
+            <div>
+              <div class="asset-title">${c.name}</div>
+              <div class="asset-sub">${label} · 256×402</div>
+            </div>
+            <a class="dl-btn" href="${src}" download="${file}">Download PNG</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("[data-pack]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-pack]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.pack = btn.dataset.pack;
+        renderGallery();
+      });
+    });
+
+    renderDemo();
+    renderGallery();
+  </script>
+</body>
+</html>
